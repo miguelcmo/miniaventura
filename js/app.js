@@ -18,3 +18,9 @@ begin=function(p,k,id=false){if(k!=='mix')return originalBegin(p,k,id);deck=mixe
 const mixButton=document.createElement('button');mixButton.className='tile';mixButton.textContent='🌟 MegaTrivia (45 preguntas)';mixButton.onclick=()=>{kind='mix';$('title').textContent=mixButton.textContent;$('type').value='quiz';$('type').hidden=true;show('setup')};$('tiles').append(mixButton);
 for(const b of $('tiles').children){if(b!==mixButton)b.addEventListener('click',()=>{$('type').hidden=false});}
 const mixOption=document.createElement('option');mixOption.value='mix';mixOption.textContent='🌟 MegaTrivia (45 preguntas)';$('gameSelect').append(mixOption);
+
+/* Visual assets: fallback until individually licensed Thiings URLs are available. */
+const tileArt=['26a1','1f996','1f9f8','1f436','1f30e','1f369','1f680','1f981','1f355','1f31f'];
+const tileDescriptions=['Atrapa y aprende','Viaja a la prehistoria','Descubre cosas','Amigos peludos','Explora el planeta','Visita Springfield','Viaja al universo','Conoce la naturaleza','Sabores del mundo','45 retos de todos los mundos'];
+Array.from($('tiles').children).forEach((tile,i)=>{const label=tile.textContent;const img=new Image();img.src='https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/'+tileArt[i]+'.svg';img.alt='';img.loading='lazy';img.onerror=()=>img.remove();const title=document.createElement('strong');title.textContent=label;const sub=document.createElement('small');sub.textContent=tileDescriptions[i];tile.replaceChildren(img,title,sub);});
+mixButton.onclick=()=>{kind='mix';$('title').textContent='🌟 MegaTrivia (45 preguntas)';$('type').value='quiz';$('type').hidden=true;show('setup')};
