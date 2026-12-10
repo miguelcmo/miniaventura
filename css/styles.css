@@ -47,3 +47,5 @@ body{background:var(--bg);color:var(--ink)}main{position:relative;z-index:1}.her
 
 /* Compact brand header only while the game screen is visible. */
 main:has(#play:not([hidden])) .hero{padding:12px 10px;margin-bottom:12px;border-radius:18px}main:has(#play:not([hidden])) .hero .eyebrow,main:has(#play:not([hidden])) .hero p{display:none}main:has(#play:not([hidden])) .hero h1{font-size:clamp(22px,5vw,30px);line-height:1.2;margin:0}#leaderboardToggle{overflow-wrap:normal;white-space:normal}
+
+.english-count .difficulty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.english-controls select{width:100%}.arena>small{font-size:13px;color:var(--accent);margin-bottom:10px}
