@@ -23,7 +23,7 @@ try{
  if(!(await limiter.limit(ip)).success)return res.status(429).json({error:'Demasiadas solicitudes'});
  if(req.method==='GET'){
  const game=String(req.query.game||'all'),level=String(req.query.level||'all');
- if((game!=='all'&&!games.includes(game))||!['all','5','10','20','45','50'].includes(level))return res.status(400).json({error:'Filtro inválido'});
+ if((game!=='all'&&!games.includes(game))||!['all','1','5','10','20','45','50','100'].includes(level))return res.status(400).json({error:'Filtro inválido'});
  const [z,c,a]=keys(game+':'+level);
  const top=await redis.zrange<string[]>(z,0,99,{rev:true,withScores:true});
  const ids=top.filter((_,i)=>i%2===0).map(String);
@@ -33,7 +33,7 @@ try{
  }
  if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return res.status(405).end()}
  const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
- if(!b||typeof b.match!=='string'||!/^[a-zA-Z0-9-]{16,80}$/.test(b.match)||!games.includes(b.game)||![5,10,20,45,50].includes(b.total)||!Array.isArray(b.players)||b.players.length<1||b.players.length>20)return res.status(400).json({error:'Partida inválida'});
+ if(!b||typeof b.match!=='string'||!/^[a-zA-Z0-9-]{16,80}$/.test(b.match)||!games.includes(b.game)||!(b.game==='astro'?[1,5,10,20,50,100]:[5,10,20,45,50]).includes(b.total)||!Array.isArray(b.players)||b.players.length<1||b.players.length>20)return res.status(400).json({error:'Partida inválida'});
  let sum=0;const args:string[]=[];
  for(const p of b.players){if(!p||typeof p.name!=='string'||!p.name.trim()||p.name.trim().length>25||!Number.isInteger(p.score)||p.score<0||p.score%100!==0)return res.status(400).json({error:'Jugador inválido'});sum+=p.score;const name=p.name.trim();args.push(name.normalize('NFKC').toLocaleLowerCase('es'),String(p.score),name)}
  if(sum>b.total*100)return res.status(400).json({error:'Puntaje inválido'});
