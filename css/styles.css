@@ -44,3 +44,6 @@ body{background:var(--bg);color:var(--ink)}main{position:relative;z-index:1}.her
 :root{--glass-panel:rgba(21,30,42,.76);--glass-card:rgba(28,40,54,.72);--glass-inner:rgba(28,40,54,.56);--glass-selected:rgba(24,59,70,.84)}
 :root[data-theme=light]{--glass-panel:rgba(255,255,255,.76);--glass-card:rgba(248,250,252,.70);--glass-inner:rgba(248,250,252,.56);--glass-selected:rgba(217,243,245,.84)}
 .hero,#setup,#room,#play{background:var(--glass-panel)}main .tile,.difficulty-visual{background:var(--glass-card)}#scores,.arena,.opts button:not(.ok){background:var(--glass-inner)}.difficulty-card input:checked+.difficulty-visual{background:var(--glass-selected)}.difficulty-card:nth-child(5) input:checked+.difficulty-visual{background:rgba(120,53,15,.88)}main .tile:hover{border-color:var(--accent)}
+
+/* Compact brand header only while the game screen is visible. */
+main:has(#play:not([hidden])) .hero{padding:12px 10px;margin-bottom:12px;border-radius:18px}main:has(#play:not([hidden])) .hero .eyebrow,main:has(#play:not([hidden])) .hero p{display:none}main:has(#play:not([hidden])) .hero h1{font-size:clamp(22px,5vw,30px);line-height:1.2;margin:0}#leaderboardToggle{overflow-wrap:normal;white-space:normal}
