@@ -33,3 +33,6 @@ body{background:var(--bg);color:var(--ink)}main{position:relative;z-index:1}.her
 
 /* Compact leaderboard close control. */
 #leaderboardDialog #leaderboardClose{width:32px;min-width:32px;max-width:32px;height:32px;min-height:32px;padding:0;margin:0;flex:0 0 32px;display:inline-grid;place-items:center;font-size:15px;line-height:1;border-radius:8px;align-self:center}#leaderboardDialog .leaderboard-head h2{flex:1;margin:0}
+
+/* Leaderboard modal typography and hierarchy. */
+#leaderboardDialog .leaderboard-head{padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--line)}#leaderboardDialog #leaderboardTitle{font-size:clamp(23px,5.5vw,30px);font-weight:850;line-height:1.2;letter-spacing:-.035em;color:var(--ink);text-align:left;margin:0}#leaderboardDialog>p{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 12px}
