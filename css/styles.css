@@ -30,3 +30,6 @@ body{background:var(--bg);color:var(--ink)}main{position:relative;z-index:1}.her
 
 /* Equal-width header controls on every screen. */
 .theme-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}.theme-bar>button{width:100%;min-width:0;margin:0;white-space:normal;text-align:center;box-sizing:border-box}
+
+/* Compact leaderboard close control. */
+#leaderboardDialog #leaderboardClose{width:32px;min-width:32px;max-width:32px;height:32px;min-height:32px;padding:0;margin:0;flex:0 0 32px;display:inline-grid;place-items:center;font-size:15px;line-height:1;border-radius:8px;align-self:center}#leaderboardDialog .leaderboard-head h2{flex:1;margin:0}
