@@ -1,6 +1,6 @@
 import { redis } from '../lib/redis';
 import { limiter } from '../lib/ratelimit';
-const games=['poke','dino','obj','pet','geo','sim','astro','zoo','food','mix','dragon','movie'];
+const games=['poke','dino','obj','pet','geo','sim','astro','zoo','food','mix','dragon','movie','english'];
 const prefix='miniaventura:rank:v1:';
 const script=`
 if redis.call('EXISTS',KEYS[1])==1 then return 0 end
