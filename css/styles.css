@@ -20,3 +20,6 @@ body{background:var(--bg);color:var(--ink)}main{position:relative;z-index:1}.her
 .ambient-sprites{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.ambient-sprites span{position:absolute;bottom:-40px;left:var(--x);font-size:var(--size);color:var(--glow);text-shadow:0 0 10px currentColor,0 0 22px currentColor;opacity:0;animation:float-sprite var(--duration) linear infinite;animation-delay:var(--delay);will-change:transform,opacity}@keyframes float-sprite{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.45}80%{opacity:.3}100%{transform:translate3d(var(--drift),-115vh,0);opacity:0}}@media(prefers-reduced-motion:reduce){.ambient-sprites{display:none}}
 
 .db-gallery{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;width:100%;margin:12px 0}.arena .db-gallery img{height:clamp(180px,45vw,340px);max-width:100%;object-fit:contain;filter:drop-shadow(0 0 14px #f59e0b66)}.difficulty-grid:has(.difficulty-card:nth-child(5):not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}.difficulty-card:nth-child(5) .difficulty-visual{border-color:#d97706}.difficulty-card:nth-child(5) input:checked+.difficulty-visual{background:#78350f;color:white}
+
+/* CineAventura: four difficulty cards in two columns, local and online. */
+.difficulty-grid:has(.difficulty-card:nth-child(6):not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
