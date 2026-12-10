@@ -3,3 +3,6 @@
 
 /* Full-width game controls; preserve responsive card and answer grids. */
 main button,main select,main input{display:block;width:100%;max-width:100%;min-width:0;margin:8px 0;box-sizing:border-box}main .grid>button{width:100%;margin:0}#setup label,#config label{display:block;width:100%;text-align:left;font-weight:700;margin:12px 0}#setup p{width:100%}#online{margin:22px 0}
+
+/* Full-width controls within each panel or grid cell. */
+main button,main select,main input{display:block;width:100%;max-width:100%;margin:8px 0;box-sizing:border-box}main label{display:block;width:100%;text-align:left;font-weight:700;margin:12px 0 4px}main .grid button{width:100%;min-width:0;margin:0}main #online{margin:22px 0}main select{min-height:48px}main button{min-height:48px}main [hidden]{display:none!important}
